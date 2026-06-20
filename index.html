@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUXE ESTATE | Kediaman Elit & Kontemporari</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        premium: {
+                            dark: '#0f172a',
+                            gold: '#b45309',
+                            muted: '#475569',
+                            light: '#f8fafc'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+            transition: background-color 1.5s cubic-bezier(0.4, 0, 0.2, 1), color 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Glassmorphic Search Bar */
+            .glass-search {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Dynamic Mode Style Overrides via Body Class */
+        body.malam-mode {
+            background-color: #090d16;
+            color: #f1f5f9;
+        }
+        body.malam-mode .bg-white {
+            background-color: #121b2e !important;
+            border-color: #1e293b !important;
+        }
+        body.malam-mode .text-slate-900, 
+        body.malam-mode .text-slate-700,
+        body.malam-mode #viewAllLink {
+            color: #f1f5f9 !important;
+        }
+        body.malam-mode .text-slate-500 {
+            color: #94a3b8 !important;
+        }
+        body.malam-mode .bg-slate-50 {
+            background-color: #0f172a !important;
+            border-color: #1e293b !important;
+        }
+        body.malam-mode .border-slate-100 {
+            border-color: #1e293b !important;
+        }
+
+        .bg-white, .bg-slate-50, .text-slate-900, .text-slate-500, .border-slate-100 {
+            transition: background-color 1.0s cubic-bezier(0.4, 0, 0.2, 1), border-color 1.0s cubic-bezier(0.4, 0, 0.2, 1), color 1.0s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Animations & Reveal saat skrol */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-in-up.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f8fafc; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+        /* Indicator Animation */
+        @keyframes scrollDown {
+            0% { transform: translateY(-100%); }
+            80% { transform: translateY(100%); }
+            100% { transform: translateY(100%); }
+        }
+        .animate-scroll-line {
+            animation: scrollDown 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+            /* Animasi muncul halus */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger delay */
+        .delay-1 { transition-delay: 0.1s; }
+        .delay-2 { transition-delay: 0.2s; }
+        .delay-3 { transition-delay: 0.3s; }
+        .delay-4 { transition-delay: 0.4s; }
+            </style>
+</head>
+    <body class="antialiased">
+
+    <nav class="fixed top-0 left-0 w-full z-50 transition-all duration-500 px-6 lg:px-16 py-5 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="font-serif text-xl lg:text-2xl font-bold tracking-widest text-white uppercase" id="navLogo">
+                Luxe<span class="text-amber-500 font-sans font-light text-sm tracking-normal normal-case ml-1">Estate</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-10 text-sm tracking-wider uppercase font-medium" id="navLinksContainer">
+                <a href="#" class="text-white hover:text-amber-500 transition-colors duration-300">Utama</a>
+                <a href="#featured" class="text-white hover:text-amber-500 transition-colors duration-300">Hartanah</a>
+                <a href="#locations" class="text-white hover:text-amber-500 transition-colors duration-300">Lokasi</a>
+                <a href="#why-choose-us" class="text-white hover:text-amber-500 transition-colors duration-300">Tentang Kami</a>
+                <a href="#agents" class="text-white hover:text-amber-500 transition-colors duration-300">Ejen</a>
+            </div>
+
+            <div class="flex items-center space-x-6">
+                <div class="hidden md:block">
+                    <a href="#cta" class="border border-white/30 text-white hover:border-white hover:bg-white hover:text-slate-900 px-6 py-2.5 text-xs tracking-widest uppercase transition-all duration-300 backdrop-blur-sm" id="navCta">
+                        Hubungi Kami
+                    </a>
+                </div>
+                <button class="md:hidden text-white focus:outline-none" id="mobileMenuBtn">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-md shadow-xl flex flex-col items-center py-6 space-y-4 text-white uppercase tracking-widest">
+            <a href="#" class="mobile-link hover:text-amber-500 transition-colors">Utama</a>
+            <a href="#featured" class="mobile-link hover:text-amber-500 transition-colors">Hartanah</a>
+            <a href="#locations" class="mobile-link hover:text-amber-500 transition-colors">Lokasi</a>
+            <a href="#why-choose-us" class="mobile-link hover:text-amber-500 transition-colors">Tentang Kami</a>
+            <a href="#agents" class="mobile-link hover:text-amber-500 transition-colors">Ejen</a>
+        </div>
+    </nav>
+
+    <section id="heroSection" class="relative h-screen w-full flex flex-col justify-center items-center px-4 overflow-hidden select-none">
+    <div id="heroParallaxContainer" class="absolute inset-0 w-full h-full z-0 will-change-transform">
+        
+        <div id="heroPagi" class="absolute inset-0 transition-opacity duration-[1500ms] ease-in-out opacity-100">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40 z-10"></div>
+            <img src="backgroundrumahpagi.png" alt="Luxury Real Estate Day" class="w-full h-full object-cover filter brightness-90" onerror="this.style.display='none'">
+        </div>
+        
+        <div id="heroMalam" class="absolute inset-0 transition-opacity duration-[1500ms] ease-in-out opacity-0">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-slate-950/50 z-10"></div>
+            <img src="backgroundrumahmalam.png" alt="Luxury Real Estate Night" class="w-full h-full object-cover filter brightness-[0.65] contrast-[1.02]" onerror="this.style.display='none'">
+        </div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-7xl mx-auto px-4 flex items-center justify-between">
+        
+        <button id="prevTheme" class="hidden lg:flex text-white/60 hover:text-amber-400 border border-white/20 hover:border-amber-400/50 backdrop-blur-md bg-black/15 hover:bg-white/10 p-4 rounded-full transition-all duration-300 focus:outline-none group z-20">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+
+        <div class="text-center w-full max-w-2xl mx-auto flex flex-col items-center px-2">
+            <div class="w-full max-w-lg">
+                <div class="glass-search rounded-xl p-3 sm:p-4 lg:p-6 shadow-2xl text-left bg-white/10 backdrop-blur-md border border-white/10">
+                    <div class="flex flex-col md:flex-row gap-4 items-center">
+                        <div class="w-full flex-1 border-b md:border-b-0 md:border-r border-white/20 pb-3 md:pb-0 md:pr-4">
+                            <label class="block text-[9px] tracking-widest uppercase font-semibold text-amber-400 mb-1">Lokasi Pemilihan</label>
+                            <div class="flex items-center text-white">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-white/80"></i>
+                                <select class="bg-transparent text-sm w-full focus:outline-none cursor-pointer text-white appearance-none pr-4 font-medium">
+                                    <option class="text-slate-900" value="kk">Kota Kinabalu</option>
+                                    <option class="text-slate-900" value="sps">Sepanggar</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-auto">
+                            <button class="w-full bg-amber-700 hover:bg-amber-600 text-white font-medium text-xs tracking-widest uppercase py-3.5 px-6 rounded-lg transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                                <span>Cari</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="nextTheme" class="hidden lg:flex text-white/60 hover:text-amber-400 border border-white/20 hover:border-amber-400/50 backdrop-blur-md bg-black/15 hover:bg-white/10 p-4 rounded-full transition-all duration-300 focus:outline-none group z-20">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <div class="absolute bottom-24 flex lg:hidden space-x-6 z-20">
+        <button id="prevThemeMobile" class="text-white/80 bg-black/30 backdrop-blur-md p-3 rounded-full border border-white/25">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button id="nextThemeMobile" class="text-white/80 bg-black/30 backdrop-blur-md p-3 rounded-full border border-white/25">
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 z-10 flex flex-col items-center">
+        <span class="text-[9px] tracking-[0.3em] uppercase text-white/60 mb-2 drop-shadow">Skrol</span>
+        <div class="w-[2px] h-10 sm:h-12 bg-white/30 rounded-full overflow-hidden relative">
+            <div id="scrollLineIndicator" class="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-amber-400 to-transparent rounded-full animate-scroll-line"></div>
+        </div>
+    </div>
+</section>
+
+    <!-- FEATURED PROPERTIES -->
+    <section id="featured" class="py-24 px-6 lg:px-16 max-w-7xl mx-auto dynamic-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 fade-in-up">
+            <div>
+                <span class="text-amber-700 text-xs tracking-widest uppercase font-semibold block mb-2">Pilihan Premium</span>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold tracking-tight">Hartanah Utama Menanti Anda</h2>
+            </div>
+            <a href="#" class="group text-sm font-medium tracking-wider text-slate-900 hover:text-amber-700 transition-colors mt-4 md:mt-0 inline-flex items-center" id="viewAllLink">
+                Lihat Semua Koleksi 
+                <i data-lucide="arrow-right" class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 flex flex-col group border border-slate-100 fade-in-up">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=800&q=80" alt="The Horizon Villa" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md text-white text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-md">Untuk Dijual</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-amber-700 font-semibold tracking-wider uppercase">Signal Hill, KK</span>
+                        <h3 class="font-serif text-xl font-bold mt-1 mb-3 text-slate-900">The Horizon Sea-View Villa</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed line-clamp-2">Kediaman minimalis mewah yang menawarkan pemandangan panorama Laut China Selatan yang menakjubkan.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-lg font-semibold text-slate-900">RM 4,200,000</span>
+                        <div class="flex items-center space-x-3 text-xs text-slate-500">
+                            <span class="flex items-center"><i data-lucide="bed" class="w-4 h-4 mr-1 text-amber-600"></i> 5</span>
+                            <span class="flex items-center"><i data-lucide="maximize" class="w-4 h-4 mr-1 text-amber-600"></i> 4,500 m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 flex flex-col group border border-slate-100 fade-in-up">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80" alt="The Oak Pavilion" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md text-white text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-md">Baru</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-amber-700 font-semibold tracking-wider uppercase">Penampang</span>
+                        <h3 class="font-serif text-xl font-bold mt-1 mb-3 text-slate-900">The Oak Pavilion Residence</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed line-clamp-2">Dikelilingi oleh kehijauan semula jadi, reka bentuk pavilion kaca membawa kedamaian maksimum.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-lg font-semibold text-slate-900">RM 2,850,000</span>
+                        <div class="flex items-center space-x-3 text-xs text-slate-500">
+                            <span class="flex items-center"><i data-lucide="bed" class="w-4 h-4 mr-1 text-amber-600"></i> 4</span>
+                            <span class="flex items-center"><i data-lucide="maximize" class="w-4 h-4 mr-1 text-amber-600"></i> 3,800 m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-3 flex flex-col group border border-slate-100 fade-in-up">
+                <div class="relative overflow-hidden aspect-[4/3]">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Lumina Penthouse" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    <span class="absolute top-4 left-4 bg-slate-950/80 backdrop-blur-md text-white text-[10px] tracking-widest uppercase px-3 py-1.5 rounded-md">Eksklusif</span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs text-amber-700 font-semibold tracking-wider uppercase">Likas, KK</span>
+                        <h3 class="font-serif text-xl font-bold mt-1 mb-3 text-slate-900">Lumina Sky Penthouse</h3>
+                        <p class="text-slate-500 text-sm leading-relaxed line-clamp-2">Kemewahan aras tertinggi di bandar raya. Dilengkapi kolam renang infiniti peribadi.</p>
+                    </div>
+                    <div class="mt-6 pt-6 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-lg font-semibold text-slate-900">RM 5,100,000</span>
+                        <div class="flex items-center space-x-3 text-xs text-slate-500">
+                            <span class="flex items-center"><i data-lucide="bed" class="w-4 h-4 mr-1 text-amber-600"></i> 4</span>
+                            <span class="flex items-center"><i data-lucide="maximize" class="w-4 h-4 mr-1 text-amber-600"></i> 5,200 m²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- POPULAR LOCATIONS (REFINED SPACING & BALANCE) -->
+<section id="locations" class="py-20 bg-slate-950 text-slate-100 px-6 lg:px-16">
+    <div class="max-w-7xl mx-auto space-y-20">
+        
+        <!-- Header Seksyen -->
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-amber-500 text-[10px] tracking-[0.2em] uppercase font-bold block mb-3">Zon Impian</span>
+            <h2 class="font-serif text-4xl md:text-5xl font-medium">Terokai Lokasi Paling Popular</h2>
+        </div>
+
+        <!-- Container Utama dengan Grid -->
+        <div class="grid gap-16 lg:gap-20">
+            
+            <!-- Lokasi 1 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                <div class="lg:col-span-5 relative group rounded-2xl overflow-hidden h-[350px] shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80" alt="Kota Kinabalu" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="text-amber-500 text-[10px] tracking-[0.2em] uppercase font-bold">Destinasi Utama</span>
+                    <h3 class="font-serif text-3xl md:text-4xl font-medium">Kota Kinabalu</h3>
+                    <p class="text-slate-400 text-base leading-relaxed max-w-lg">Pusat tumpuan korporat dan kediaman elit. Menawarkan gaya hidup serba mewah dengan akses terus ke pesisiran pantai yang indah.</p>
+                    <div class="pt-2">
+                        <span class="inline-block border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-md">124 Hartanah Aktif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lokasi 2 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                <div class="lg:col-span-7 space-y-4 order-2 lg:order-1">
+                    <span class="text-amber-500 text-[10px] tracking-[0.2em] uppercase font-bold">Zon Kedamaian</span>
+                    <h3 class="font-serif text-3xl md:text-4xl font-medium">Penampang</h3>
+                    <p class="text-slate-400 text-base leading-relaxed max-w-lg">Kawasan sub-bandar yang berkembang pesat, dikelilingi landskap hijau yang menenangkan. Pilihan sempurna untuk keluarga yang inginkan keharmonian.</p>
+                    <div class="pt-2">
+                        <span class="inline-block border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-md">45 Hartanah Aktif</span>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 relative group rounded-2xl overflow-hidden h-[350px] shadow-2xl order-1 lg:order-2">
+                    <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="Penampang" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+            </div>
+
+            <!-- Lokasi 3 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                <div class="lg:col-span-5 relative group rounded-2xl overflow-hidden h-[350px] shadow-2xl">
+                    <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80" alt="Likas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="text-amber-500 text-[10px] tracking-[0.2em] uppercase font-bold">Kawasan Premium</span>
+                    <h3 class="font-serif text-3xl md:text-4xl font-medium">Likas Bay</h3>
+                    <p class="text-slate-400 text-base leading-relaxed max-w-lg">Mukim eksklusif yang menempatkan kondominium tinggi dan penthouses mewah. Terkenal dengan komuniti berprestij tinggi.</p>
+                    <div class="pt-2">
+                        <span class="inline-block border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-widest px-5 py-2.5 rounded-md">32 Hartanah Aktif</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <!-- WHY CHOOSE US (F-PATTERN DESIGN) -->
+<section id="why-choose-us" class="py-24 px-6 lg:px-16 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+        
+        <!-- Bahagian Teks (Bahagian atas "F" dan lajur kiri) -->
+        <div class="lg:col-span-6 space-y-8 fade-in-up">
+            <div>
+                <span class="text-amber-700 text-[10px] tracking-[0.25em] uppercase font-bold block mb-3">Sebab Utama</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-medium text-slate-900 leading-[1.1]">
+                    Pengalaman Mengurus Hartanah Mewah Tanpa Cacat Cela
+                </h2>
+            </div>
+            
+            <p class="text-slate-600 text-base leading-relaxed max-w-lg">
+                Kami membimbing anda dalam setiap langkah proses pencarian rumah dengan ketelusan tinggi dan kepakaran mendalam pasaran hartanah di Sabah.
+            </p>
+            
+            <div class="space-y-6 pt-4">
+                <!-- Poin 1 -->
+                <div class="flex items-start gap-4">
+                    <div class="mt-1 bg-amber-50 p-3 rounded-lg text-amber-800">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">Transaksi Selamat</h4>
+                        <p class="text-sm text-slate-500 mt-0.5">Setiap proses disahkan secara legaliti untuk ketenangan minda anda.</p>
+                    </div>
+                </div>
+                <!-- Poin 2 -->
+                <div class="flex items-start gap-4">
+                    <div class="mt-1 bg-amber-50 p-3 rounded-lg text-amber-800">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900">Konsultan Terbaik</h4>
+                        <p class="text-sm text-slate-500 mt-0.5">Ejen dengan pengalaman luas dalam hartanah premium di Sabah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bahagian Gambar (Sisi kanan "F") -->
+        <div class="lg:col-span-6 relative fade-in-up">
+            <div class="absolute -top-6 -right-6 w-full h-full border border-amber-200 rounded-3xl -z-10"></div>
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl h-[500px]">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Interior" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105">
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- AGENTS & CTA SECTION -->
+    <section id="agents-and-cta" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            
+            <!-- Header -->
+            <div class="text-center mb-16">
+                <span class="text-amber-800 text-[9px] tracking-[0.3em] uppercase font-bold block mb-3">Penasihat Eksklusif</span>
+                <h2 class="font-serif text-3xl md:text-4xl text-slate-900">Pakar Kami</h2>
+            </div>
+
+            <!-- Grid Agen -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-20" id="agent-grid">
+                
+                <!-- Agen 1 -->
+                <div class="reveal-on-scroll delay-1">
+                    <div class="aspect-[3/4] overflow-hidden bg-slate-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80" alt="Alexander Faith" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-sm text-slate-900">Alexander Faith</h3>
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 mt-1">Pengarah Jualan</p>
+                </div>
+
+                <!-- Agen 2 -->
+                <div class="reveal-on-scroll delay-2">
+                    <div class="aspect-[3/4] overflow-hidden bg-slate-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Sophia Olivia" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-sm text-slate-900">Sophia Olivia</h3>
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 mt-1">Konsultan Vila</p>
+                </div>
+
+                <!-- Agen 3 -->
+                <div class="reveal-on-scroll delay-3">
+                    <div class="aspect-[3/4] overflow-hidden bg-slate-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" alt="Marcus Grucio" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-sm text-slate-900">Marcus Grucio</h3>
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 mt-1">Pakar Pelaburan</p>
+                </div>
+
+                <!-- Agen 4 -->
+                <div class="reveal-on-scroll delay-4">
+                    <div class="aspect-[3/4] overflow-hidden bg-slate-100 mb-4">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80" alt="Elena Ramos" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-serif text-sm text-slate-900">Elena Ramos</h3>
+                    <p class="text-[9px] uppercase tracking-[0.2em] text-slate-400 mt-1">Pengurus Korporat</p>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center border-t border-slate-100 pt-16">
+                <h2 class="font-serif text-2xl md:text-3xl text-slate-900 mb-8">Bersedia Mencari Rumah Impian?</h2>
+                <a href="https://wa.me/#" target="_blank" class="inline-flex items-center border border-slate-900 text-slate-900 text-[9px] tracking-[0.25em] uppercase font-bold py-3 px-8 hover:bg-slate-900 hover:text-white transition-all duration-300">
+                    Hubungi Kami
+                </a>
+            </div>
+            </div>
+    </section>
+
+<!-- FOOTER (Refined) -->
+<footer class="bg-slate-950 text-slate-300 pt-24 pb-12 px-6 lg:px-16 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-20 mb-20">
+        
+        <!-- Brand Column -->
+        <div class="md:col-span-4 space-y-6">
+            <a href="#" class="font-serif text-2xl tracking-[0.05em] text-white uppercase block">
+                Luxe<span class="text-amber-600 font-sans font-light text-[10px] tracking-normal normal-case ml-1">Estate</span>
+            </a>
+            <p class="text-[12px] leading-relaxed text-slate-500 max-w-xs">
+                Mendefinisikan semula standard agensi hartanah mewah dengan ketelitian, integriti, dan estetika minimalis.
+            </p>
+        </div>
+        
+        <!-- Navigation Column -->
+        <div class="md:col-span-2">
+            <h4 class="text-[10px] tracking-[0.2em] uppercase font-bold text-white mb-8">Navigasi</h4>
+            <ul class="space-y-4 text-[12px]">
+                <li><a href="#" class="hover:text-amber-500 transition-all duration-300">Utama</a></li>
+                <li><a href="#featured" class="hover:text-amber-500 transition-all duration-300">Hartanah Pilihan</a></li>
+                <li><a href="#locations" class="hover:text-amber-500 transition-all duration-300">Kawasan Popular</a></li>
+            </ul>
+        </div>
+        
+        <!-- Office Column -->
+        <div class="md:col-span-3">
+            <h4 class="text-[10px] tracking-[0.2em] uppercase font-bold text-white mb-8">Pejabat</h4>
+            <p class="text-[12px] leading-relaxed text-slate-500">
+                Menara Premium, Plaza Shell,<br>
+                Kota Kinabalu, Sabah.
+            </p>
+        </div>
+        
+        <!-- Socials Column -->
+        <div class="md:col-span-3">
+            <h4 class="text-[10px] tracking-[0.2em] uppercase font-bold text-white mb-8">Ikuti Kami</h4>
+            <div class="flex flex-col space-y-3 text-[12px]">
+                <a href="#" class="hover:text-amber-500 transition-all duration-300">Instagram</a>
+                <a href="#" class="hover:text-amber-500 transition-all duration-300">Facebook</a>
+                <a href="#" class="hover:text-amber-500 transition-all duration-300">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Bottom Bar -->
+    <div class="max-w-7xl mx-auto pt-10 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center text-[10px] text-slate-600 tracking-[0.2em] uppercase">
+        <p>&copy; 2026 Luxe Estate. All Rights Reserved.</p>
+        <div class="mt-6 md:mt-0 flex space-x-8">
+            <a href="#" class="hover:text-slate-400">Privasi</a>
+            <a href="#" class="hover:text-slate-400">Terma</a>
+        </div>
+    </div>
+</footer>
+
+   <script>
+    // Inisialisasi Ikon Lucide
+    lucide.createIcons();
+
+    // --- GLOBAL DOM ELEMENTS ---
+    const heroPagi = document.getElementById('heroPagi');
+    const heroMalam = document.getElementById('heroMalam');
+    const navbar = document.getElementById('navbar');
+    const navLogo = document.getElementById('navLogo');
+    const navCta = document.getElementById('navCta');
+    
+    // Theme Buttons
+    const prevThemeBtn = document.getElementById('prevTheme');
+    const nextThemeBtn = document.getElementById('nextTheme');
+    const prevThemeMobile = document.getElementById('prevThemeMobile');
+    const nextThemeMobile = document.getElementById('nextThemeMobile');
+    
+    // Mobile Menu Elements
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    let currentMode = 'pagi';
+
+    // --- CORE THEME LOGIC ---
+    function applyTheme(mode) {
+        if (!heroPagi || !heroMalam) return;
+        currentMode = mode;
+
+        if (mode === 'malam') {
+            document.body.classList.add('malam-mode');
+            heroPagi.classList.add('opacity-0');
+            heroPagi.classList.remove('opacity-100');
+            heroMalam.classList.add('opacity-100');
+            heroMalam.classList.remove('opacity-0');
+        } else {
+            document.body.classList.remove('malam-mode');
+            heroPagi.classList.add('opacity-100');
+            heroPagi.classList.remove('opacity-0');
+            heroMalam.classList.add('opacity-0');
+            heroMalam.classList.remove('opacity-100');
+        }
+        updateNavbarStyle();
+    }
+
+    const toggleTheme = () => applyTheme(currentMode === 'pagi' ? 'malam' : 'pagi');
+
+    if(prevThemeBtn) prevThemeBtn.addEventListener('click', toggleTheme);
+    if(nextThemeBtn) nextThemeBtn.addEventListener('click', toggleTheme);
+    if(prevThemeMobile) prevThemeMobile.addEventListener('click', toggleTheme);
+    if(nextThemeMobile) nextThemeMobile.addEventListener('click', toggleTheme);
+
+    // --- NAVBAR SCROLL EFFECT ---
+    function updateNavbarStyle() {
+        const navLinksContainer = document.getElementById('navLinksContainer');
+        if (!navLinksContainer) return;
+        const navLinks = navLinksContainer.querySelectorAll('a');
+        
+        if (window.scrollY > 50) {
+            navbar.classList.remove('bg-transparent', 'py-5');
+            navbar.classList.add('bg-white/90', 'backdrop-blur-md', 'py-4', 'shadow-md');
+            
+            if (document.body.classList.contains('malam-mode')) {
+                navbar.classList.remove('bg-white/90');
+                navbar.classList.add('bg-slate-950/90');
+                navLogo.classList.add('text-white');
+                navLinks.forEach(link => link.classList.replace('text-white', 'text-slate-300'));
+            } else {
+                navLogo.classList.remove('text-white');
+                navLogo.classList.add('text-slate-900');
+                navLinks.forEach(link => {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-slate-700');
+                });
+                navCta.classList.replace('text-white', 'text-slate-900');
+                navCta.classList.replace('border-white/30', 'border-slate-900/30');
+            }
+            mobileMenuBtn.classList.remove('text-white');
+            mobileMenuBtn.classList.add('text-slate-900');
+            if (document.body.classList.contains('malam-mode')) mobileMenuBtn.classList.replace('text-slate-900', 'text-white');
+        } else {
+            navbar.classList.remove('bg-white/90', 'bg-slate-950/90', 'backdrop-blur-md', 'py-4', 'shadow-md');
+            navbar.classList.add('bg-transparent', 'py-5');
+            navLogo.classList.remove('text-slate-900');
+            navLogo.classList.add('text-white');
+            navLinks.forEach(link => {
+                link.classList.remove('text-slate-700', 'text-slate-300');
+                link.classList.add('text-white');
+            });
+            navCta.classList.add('text-white');
+            navCta.classList.remove('text-slate-900');
+            navCta.classList.replace('border-slate-900/30', 'border-white/30');
+            mobileMenuBtn.classList.remove('text-slate-900');
+            mobileMenuBtn.classList.add('text-white');
+        }
+    }
+
+    window.addEventListener('scroll', updateNavbarStyle);
+
+    // --- INTERACTIVE MOBILE MENU (DROPDOWN) ---
+    if(mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+    }
+
+    // --- HERO PARALLAX & ANIMATIONS ---
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const parallaxContainer = document.getElementById('heroParallaxContainer');
+        if (parallaxContainer) parallaxContainer.style.transform = `translateY(${scrolled * 0.4}px)`;
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+
+    document.addEventListener("DOMContentLoaded", () => {
+    const observerOptions = {
+        threshold: 0.2
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                // Berhenti perhati selepas animasi selesai untuk prestasi
+                observer.unobserve(entry.target);
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+        observer.observe(el);
+    });
+});
+</script>
+
+    </body>
+</html>
